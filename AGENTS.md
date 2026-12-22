@@ -4,7 +4,7 @@
 
 MetalSlugFontRebornWeb: a client-side web tool that renders text as images using Metal Slug sprite fonts. Type text, pick a font variant (1 to 5), a color, an output scale, and the app draws the text onto a canvas from per-character PNGs, then offers a PNG download. Two reference pages round it out: an examples gallery and a character support table.
 
-The stack is Solid.js 1.9 + Vite 8 (MPA, three HTML entries) + Tailwind CSS 4 + lucide-solid icons, styled as a hand-rolled Material 3 system (light and dark schemes, see Design system below) with a built-in sampling profiler for the render pipeline. No router, no SSR, no server: `npm run build` emits static files with relative paths that run from any static host or a Tauri shell.
+The stack is Solid.js 1.9 + Vite 8 (MPA, three HTML entries) + Tailwind CSS 4 + lucide-solid icons, styled as a hand-rolled Material 3 system (light and dark schemes, see Design system below) with a built-in sampling profiler for the render pipeline. No router, no SSR, no server: `bun run build` emits static files with relative paths that run from any static host or a Tauri shell.
 
 ## Coding rules (mandatory: apply to every change)
 
@@ -87,10 +87,10 @@ Not lazy about: understanding the problem (read it fully and trace the real flow
 
 ## Build & run
 
-- `npm install` once.
-- `npm run dev` for the dev server (default port 5173).
-- `npm run build` to produce `dist/`, `npm run preview` to serve the build.
-- `npm test` runs three assert-based self-checks (plain node, no framework): `tests/layout.test.js` covers character mapping (including per-font overrides), support tables, preload lists, layout math (including unsupported-character skipping) and the layout memo; `tests/perf.test.js` covers the profiler math (with a faked clock), the ring buffer cap and a layout benchmark (24k chars in 400 lines at roughly 2 to 3 ms per op, asserted well under 50 ms); `tests/sprites.test.js` walks every font/color directory in `public/assets/fonts` and asserts `FONT_SUPPORT` matches the sprite files exactly in both directions, so no character can be declared without a sprite and no sprite can sit unreachable.
+- `bun install` once.
+- `bun run dev` for the dev server (default port 5173).
+- `bun run build` to produce `dist/`, `bun run preview` to serve the build.
+- `bun run test` runs three assert-based self-checks (plain Bun runtime, no framework): `tests/layout.test.js` covers character mapping (including per-font overrides), support tables, preload lists, layout math (including unsupported-character skipping) and the layout memo; `tests/perf.test.js` covers the profiler math (with a faked clock), the ring buffer cap and a layout benchmark (24k chars in 400 lines at roughly 2 to 3 ms per op, asserted well under 50 ms); `tests/sprites.test.js` walks every font/color directory in `public/assets/fonts` and asserts `FONT_SUPPORT` matches the sprite files exactly in both directions, so no character can be declared without a sprite and no sprite can sit unreachable.
 
 ## How it works
 
@@ -131,7 +131,7 @@ UI state is one `status` signal (`idle | loading | success | error`). The canvas
 - `src/Page.jsx`: `AppBar` (mascot mark, actions slot), `Page` shell, `ThemeToggle` and `PaletteMenu` (both persisted), `ColorDot`, the `COLOR_HEX` sprite swatches, `PALETTES`/`SCHEME_TINTS` theme data and `capitalize`.
 - `src/index.css`: the M3 design system (see above).
 - `public/assets/`: fonts, example images, icons, `manifest.json`. Everything is referenced with relative `./assets/...` URLs.
-- `tests/layout.test.js`, `tests/perf.test.js`: the self-checks, both run by `npm test`.
+- `tests/layout.test.js`, `tests/perf.test.js`, `tests/sprites.test.js`: the self-checks, all run by `bun run test`.
 
 ## Rules that matter for edits
 

@@ -4,11 +4,12 @@
   "description": "Web app version of [MetalSlugFontReborn](https://github.com/Mitra-88/MetalSlugFontReborn). _This branch reimplements it to run entirely client-side_",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/layout.test.js && node tests/perf.test.js && node tests/sprites.test.js"
+    "test": "bun tests/layout.test.js && bun tests/perf.test.js && bun tests/sprites.test.js"
   },
   "repository": {
     "type": "git",
@@ -21,15 +22,15 @@
   "homepage": "https://github.com/Mitra-88/MetalSlugFontRebornWeb#readme",
   "dependencies": {
     "material-icons": "^1.13.14",
-    "solid-js": "^1.9.15"
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "tailwindcss": "^4.3.3",
-    "vite": "^8.3.1",
-    "vite-plugin-solid": "^2.11.14"
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5",
+    "vite-plugin-solid": "^2.11.17"
   },
   "engines": {
-    "node": ">=24.21.0"
+    "bun": ">=1.5.0"
   }
 }
