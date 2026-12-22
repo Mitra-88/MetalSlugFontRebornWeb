@@ -8,7 +8,7 @@ This branch is kept for reference and may be removed later.
 
 ## Run the legacy app
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```
 git clone -b legacy/flask https://github.com/Mitra-88/MetalSlugFontRebornWeb.git
