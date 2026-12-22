@@ -1,75 +1,24 @@
-# MetalSlugFontRebornWeb
+# MetalSlugFontRebornWeb (legacy Flask)
 
-Webapp version of [MetalSlugFontReborn](https://github.com/Mitra-88/MetalSlugFontReborn).
+Legacy web version of [MetalSlugFontReborn](https://github.com/Mitra-88/MetalSlugFontReborn). It uses Python, Flask and Pillow with vanilla HTML, CSS and JavaScript. This version is outdated and no longer maintained.
 
-## 🚀 Demo
+The [Solid 2 TypeScript edition](https://github.com/Mitra-88/MetalSlugFontRebornSolid2) replaces it: https://metalslugfontrebornweb.mitra88dev.workers.dev/
 
-Visit the live instance: [https://vermeil.pythonanywhere.com](https://vermeil.pythonanywhere.com) or [https://metalslugfontrebornweb.mitra88dev.workers.dev/](https://metalslugfontrebornweb.mitra88dev.workers.dev/)
+This branch is kept for reference and may be removed later.
 
-## 🛠️ Technology Stack
+## Run the legacy app
 
-- **Backend**: Python with Flask
-- **Image Processing**: Pillow (PIL)
-- **Frontend**: Vanilla HTML/CSS/JavaScript
-- **Font Assets**: Custom sprite sheets from MetalSlugFontReborn
-- **Deployment**: PythonAnywhere
-
-## 📁 Project Structure
+Requires Python 3.10+ and pip.
 
 ```
-src/
-├── app.py                    # Flask application entry point
-├── image_generation.py       # Core image generation logic
-├── special_characters.py     # Character mapping for symbols
-├── static/
-│   ├── assets/
-│   │   ├── fonts/            # Character sprite assets
-│   │   ├── examples/         # Example images
-│   │   └── icons/            # App icons and favicon
-│   ├── css/
-│   │   ├── base.css          # Base styles
-│   │   ├── index.css         # Main page styles
-│   │   ├── examples.css      # Examples page styles
-│   │   ├── supported.css     # Supported characters page styles
-│   │   └── minified/         # Minified CSS files
-│   ├── js/
-│   │   ├── fonts.js          # Font/color selection logic
-│   │   └── minified/         # Minified JS files
-│   └── manifest.json         # PWA manifest
-└── templates/
-    ├── index.html            # Main generator page
-    ├── examples.html         # Font examples gallery
-    └── supported.html        # Character support reference
-```
-
-## 🔧 Installation
-
-### Prerequisites
-
-- Python 3.10+
-- pip
-
-### Setup
-
-```
-git clone https://github.com/Mitra-88/MetalSlugFontRebornWeb.git
+git clone -b legacy/flask https://github.com/Mitra-88/MetalSlugFontRebornWeb.git
 cd MetalSlugFontRebornWeb
 pip install -r requirements.txt
 python src/app.py
 ```
 
-The application will be available at `http://localhost:5000`.
+The app runs at `http://localhost:5000`. It used [Flask](https://flask.palletsprojects.com/), [Pillow](https://pillow.readthedocs.io/) and PythonAnywhere.
 
-## 📄 License
+## License
 
-This project is licensed under the [GNU General Public License v3.0](LICENSE).
-
-Here's a version of that "Tools & Technologies" section formatted for the MetalSlugFontRebornWeb README:
-
----
-
-## 🛠️ Tools & Technologies
-
-- [Flask](https://flask.palletsprojects.com/en/stable/): Backend web framework
-- [Pillow](https://pillow.readthedocs.io/en/stable/): Image processing and rendering
-- [PythonAnywhere](https://www.pythonanywhere.com/): Production hosting
+[GNU General Public License v3.0](LICENSE).
