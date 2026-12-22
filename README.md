@@ -8,13 +8,13 @@ This branch is kept for reference and may be removed later.
 
 ## Run the legacy app
 
-Requires Python 3.10+ and pip.
+Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 
 ```
 git clone -b legacy/flask https://github.com/Mitra-88/MetalSlugFontRebornWeb.git
 cd MetalSlugFontRebornWeb
-pip install -r requirements.txt
-python src/app.py
+uv sync
+uv run python src/app.py
 ```
 
 The app runs at `http://localhost:5000`. It used [Flask](https://flask.palletsprojects.com/), [Pillow](https://pillow.readthedocs.io/) and PythonAnywhere.
